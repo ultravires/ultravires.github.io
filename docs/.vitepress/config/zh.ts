@@ -95,12 +95,17 @@ function nav(): DefaultTheme.NavItem[] {
     },
     {
       text: '关于',
-      activeMatch: `^/(about|stats|goods)/`,
+      activeMatch: `^/(about|apps|stats|goods)/`,
       items: [
         {
           text: '博主',
           link: '/about/',
           activeMatch: `^/about/`
+        },
+        {
+          text: '应用',
+          link: '/apps/',
+          activeMatch: `^/apps/`
         },
         {
           text: '站点',

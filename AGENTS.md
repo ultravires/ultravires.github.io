@@ -106,6 +106,39 @@ categories:
 
 页面入口为 `/goods/`，对应 `docs/src/goods/index.md`（`layout: goods` + `hidden: true`，勿改动这两个字段）。
 
+## 应用（Apps）
+
+「应用」页以卡片形式集中展示我开发与维护的应用，并提供 App Store、支持、隐私政策等信息入口。
+
+维护方式：编辑 `docs/src/apps/apps.ts`，在 `appSections` 中对应分组的数组**顶部**追加一条记录：
+
+```ts
+{
+  name: '应用名称',
+  desc: '一句话定位',
+  platform: 'macOS', // 平台标签，如 macOS / Web
+  link: '/app/snipin/', // 主入口：导航栏应用菜单点击后跳转
+  image: '/apps/snipin.svg', // 图标（public 目录），与 icon（emoji）二选一
+  links: [
+    { text: '官网', link: '/app/snipin/' },
+    { text: '支持', link: '/app/snipin/support/' },
+    { text: '隐私政策', link: '/app/snipin/privacy/' }
+  ]
+}
+```
+
+页面入口为 `/apps/`，对应 `docs/src/apps/index.md`（`layout: apps` + `hidden: true`，勿改动这两个字段）。同一份数据同时驱动导航栏的应用下拉菜单。
+
+### Snipin 页面
+
+Snipin 的全部页面均为站点内的 Markdown 文档，位于 `docs/src/app/snipin/`：
+
+- `/app/snipin/`：落地页（`index.md`，`layout: snipin`），由 `SnipinLayout.vue` 还原原独立小站的 hero 视觉，勿随意改动 `layout` 字段。
+- `/app/snipin/support/`：支持页（`support/index.md`，`layout: page`）。
+- `/app/snipin/privacy/`：隐私政策（`privacy/index.md`，`layout: page`）；App Store 元数据中登记的是该地址，勿随意变更路由。
+
+三个页面均带 `hidden: true`，不进入文章列表与 RSS。
+
 ## 站点统计（Site Stats）
 
 「站点统计」页展示访问概览、热门文章 Top 10 与访客画像，数据来自 51.la V6 统计。

@@ -7,6 +7,7 @@ import VHeader from '../components/VHeader.vue';
 import VSearchBox from '../components/VSearchBox.vue';
 import NotFound from '../NotFound.vue';
 import AboutLayout from './AboutLayout.vue';
+import AppsLayout from './AppsLayout.vue';
 import ColumnLayout from './ColumnLayout.vue';
 import DocLayout from './DocLayout.vue';
 import GoodsLayout from './GoodsLayout.vue';
@@ -14,6 +15,7 @@ import HomeLayout from './HomeLayout.vue';
 import LinkLayout from './LinkLayout.vue';
 import MomentsLayout from './MomentsLayout.vue';
 import PageLayout from './PageLayout.vue';
+import SnipinLayout from './SnipinLayout.vue';
 import StatsLayout from './StatsLayout.vue';
 
 const { frontmatter, page } = useData();
@@ -42,6 +44,8 @@ useBannerPreload();
       <MomentsLayout v-else-if="frontmatter.layout === 'moments'" />
       <LinkLayout v-else-if="frontmatter.layout === 'link'" />
       <GoodsLayout v-else-if="frontmatter.layout === 'goods'" />
+      <AppsLayout v-else-if="frontmatter.layout === 'apps'" />
+      <SnipinLayout v-else-if="frontmatter.layout === 'snipin'" />
       <StatsLayout v-else-if="frontmatter.layout === 'stats'" />
       <AboutLayout v-else-if="frontmatter.layout === 'about'" />
       <DocLayout v-else />
