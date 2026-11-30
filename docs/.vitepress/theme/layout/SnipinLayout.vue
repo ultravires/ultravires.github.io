@@ -8,7 +8,7 @@ import { withBase } from 'vitepress';
     <!-- 品牌 -->
     <div class="mt-4 flex items-center gap-3">
       <img
-        :src="withBase('/apps/snipin.svg')"
+        :src="withBase('/apps/snipin.png')"
         alt=""
         class="size-9 rounded-xl"
       />

@@ -94,7 +94,7 @@ export const appSections: AppSection[] = [
         desc: '轻量极速的 macOS 截图与标注工具',
         platform: 'macOS',
         link: '/app/snipin/',
-        image: '/apps/snipin.svg',
+        image: '/apps/snipin.png',
         links: [
           { text: '官网', link: '/app/snipin/' },
           { text: '支持', link: '/app/snipin/support/' },
