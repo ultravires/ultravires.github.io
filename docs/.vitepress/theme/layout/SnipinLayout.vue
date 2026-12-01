@@ -51,46 +51,56 @@ import { withBase } from 'vitepress';
 
     <!-- 功能 -->
     <section class="border-t border-line pt-12">
-      <h2 class="text-2xl font-semibold tracking-tight">
-        截图之后，顺手完成
-      </h2>
+      <h2 class="text-2xl font-semibold tracking-tight">截图之后，顺手完成</h2>
       <p class="mt-2 max-w-[52ch] text-neutral-500 dark:text-neutral-400">
         从框选到标注、取字与钉图，都在同一个工具栏里。
       </p>
       <ul class="mt-8 grid gap-5 sm:grid-cols-2">
         <li class="rounded-xl border border-line p-5">
           <h3 class="text-base font-medium">区域与窗口截图</h3>
-          <p class="mt-1 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+          <p
+            class="mt-1 text-sm leading-6 text-neutral-500 dark:text-neutral-400"
+          >
             拖拽即截，轻点窗口可单独抓取，保留圆角、阴影与透明度。
           </p>
         </li>
         <li class="rounded-xl border border-line p-5">
           <h3 class="text-base font-medium">延时截图</h3>
-          <p class="mt-1 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+          <p
+            class="mt-1 text-sm leading-6 text-neutral-500 dark:text-neutral-400"
+          >
             按 ⌥⇧D 启动 1–60 秒倒计时，摆好画面再自动进入框选。
           </p>
         </li>
         <li class="rounded-xl border border-line p-5">
           <h3 class="text-base font-medium">步骤标注</h3>
-          <p class="mt-1 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+          <p
+            class="mt-1 text-sm leading-6 text-neutral-500 dark:text-neutral-400"
+          >
             点击生成编号气泡并填写说明，导出时自动附上右侧步骤面板。
           </p>
         </li>
         <li class="rounded-xl border border-line p-5">
           <h3 class="text-base font-medium">文字识别</h3>
-          <p class="mt-1 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+          <p
+            class="mt-1 text-sm leading-6 text-neutral-500 dark:text-neutral-400"
+          >
             系统 Vision 本地识别中文、英文与繁体，结果可缩放查看、一键复制。
           </p>
         </li>
         <li class="rounded-xl border border-line p-5">
           <h3 class="text-base font-medium">光标取色</h3>
-          <p class="mt-1 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+          <p
+            class="mt-1 text-sm leading-6 text-neutral-500 dark:text-neutral-400"
+          >
             15×15 像素放大矩阵跟随光标，HEX / RGB / HSL 按 S 切换、按 C 复制。
           </p>
         </li>
         <li class="rounded-xl border border-line p-5">
           <h3 class="text-base font-medium">钉图与保存</h3>
-          <p class="mt-1 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+          <p
+            class="mt-1 text-sm leading-6 text-neutral-500 dark:text-neutral-400"
+          >
             把截图钉在所有窗口最前；支持 PNG / JPEG / HEIC 与自定义命名规则。
           </p>
         </li>
@@ -107,7 +117,9 @@ import { withBase } from 'vitepress';
             alt="Snipin 文字识别窗口"
             class="w-full rounded-xl border border-line"
           />
-          <figcaption class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
+          <figcaption
+            class="mt-2 text-sm text-neutral-500 dark:text-neutral-400"
+          >
             文字识别：左侧看原图，右侧结果一键复制
           </figcaption>
         </figure>
@@ -117,7 +129,9 @@ import { withBase } from 'vitepress';
             alt="Snipin 步骤标注"
             class="w-full rounded-xl border border-line"
           />
-          <figcaption class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
+          <figcaption
+            class="mt-2 text-sm text-neutral-500 dark:text-neutral-400"
+          >
             步骤标注：编号气泡与右侧说明面板
           </figcaption>
         </figure>
@@ -127,7 +141,9 @@ import { withBase } from 'vitepress';
             alt="Snipin 延时截图倒计时"
             class="w-full rounded-xl border border-line"
           />
-          <figcaption class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
+          <figcaption
+            class="mt-2 text-sm text-neutral-500 dark:text-neutral-400"
+          >
             延时截图：倒计时结束后自动进入框选
           </figcaption>
         </figure>
@@ -137,7 +153,9 @@ import { withBase } from 'vitepress';
             alt="Snipin 光标取色"
             class="w-full rounded-xl border border-line"
           />
-          <figcaption class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
+          <figcaption
+            class="mt-2 text-sm text-neutral-500 dark:text-neutral-400"
+          >
             光标取色：像素矩阵与色值实时显示
           </figcaption>
         </figure>
