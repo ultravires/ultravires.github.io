@@ -8,7 +8,8 @@
     "docs:serve": "vitepress serve docs",
     "typecheck": "tsc --noEmit && tsc -p workers/tsconfig.json",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@shikijs/vitepress-twoslash": "^2.5.0",
@@ -16,6 +17,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "feed": "^6.0.0",
+    "husky": "^9.1.7",
     "markdown-it-mathjax3": "^5.2.0",
     "mermaid": "^12.4.0",
     "prettier": "^3.10.1",

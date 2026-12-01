@@ -1,0 +1,3 @@
+# 提交前执行与 CI check 一致的校验：类型检查 + 格式校验
+pnpm typecheck
+pnpm format:check
