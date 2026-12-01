@@ -8,7 +8,7 @@ import { withBase } from 'vitepress';
     <!-- 品牌 -->
     <div class="mt-4 flex items-center gap-3">
       <img
-        :src="withBase('/apps/snipin.png')"
+        src="https://files.seeusercontent.com/2026/12/01/7dYn/snipin.webp"
         alt=""
         class="size-9 rounded-xl"
       />
@@ -103,7 +103,7 @@ import { withBase } from 'vitepress';
       <div class="mt-6 grid gap-5 md:grid-cols-2">
         <figure>
           <img
-            :src="withBase('/apps/snipin/01-ocr.jpg')"
+            src="https://files.seeusercontent.com/2026/12/01/T2ne/01-ocr.webp"
             alt="Snipin 文字识别窗口"
             class="w-full rounded-xl border border-line"
           />
@@ -113,7 +113,7 @@ import { withBase } from 'vitepress';
         </figure>
         <figure>
           <img
-            :src="withBase('/apps/snipin/02-steps.jpg')"
+            src="https://files.seeusercontent.com/2026/12/01/xgF6/02-steps.webp"
             alt="Snipin 步骤标注"
             class="w-full rounded-xl border border-line"
           />
@@ -123,7 +123,7 @@ import { withBase } from 'vitepress';
         </figure>
         <figure>
           <img
-            :src="withBase('/apps/snipin/03-delay.jpg')"
+            src="https://files.seeusercontent.com/2026/12/01/hy4T/03-delay.webp"
             alt="Snipin 延时截图倒计时"
             class="w-full rounded-xl border border-line"
           />
@@ -133,7 +133,7 @@ import { withBase } from 'vitepress';
         </figure>
         <figure>
           <img
-            :src="withBase('/apps/snipin/04-magnifier.jpg')"
+            src="https://files.seeusercontent.com/2026/12/01/k1Yz/04-magnifier.webp"
             alt="Snipin 光标取色"
             class="w-full rounded-xl border border-line"
           />
