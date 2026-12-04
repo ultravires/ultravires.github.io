@@ -1,13 +1,42 @@
-<script setup>
+<script setup lang="ts">
 import VIcon from '@theme/components/VIcon.vue';
 import PageContainer from '@theme/components/PageContainer.vue';
 import VAvatar from '@theme/components/VAvatar.vue';
 import VQrCodePopover from '@theme/components/VQrCodePopover.vue';
 import { Content, useData } from 'vitepress';
 
+interface SelfLink {
+  text: string;
+  icon: string;
+  link?: string;
+  qrcode?: string;
+}
+
+interface SelfWork {
+  company: string;
+  position: string;
+  time: string;
+  logo: string;
+}
+
+interface SelfPersonality {
+  text: string;
+  flag: string;
+  desc: string;
+  link: string;
+}
+
+interface SelfProfile {
+  name?: string;
+  bio?: string;
+  links?: SelfLink[];
+  works?: SelfWork[];
+  personalities?: SelfPersonality[];
+}
+
 const { frontmatter } = useData();
 
-const user = frontmatter.value?.self ?? {};
+const user = (frontmatter.value?.self ?? {}) as SelfProfile;
 </script>
 
 <template>

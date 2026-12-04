@@ -1,13 +1,15 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
 import { useData } from 'vitepress';
 import { hashString } from '../support/banner';
 import VWave from './VWave.vue';
 
+type GradientPair = readonly [string, string];
+
 const { frontmatter, page } = useData();
 
 // 文艺渐变配色：均为低饱和安全色，保证白色标题可读
-const THEMES = {
+const THEMES: Record<string, GradientPair> = {
   royal: ['#141e30', '#243b55'], // 黛蓝
   mauve: ['#42275a', '#734b6d'], // 暮紫
   forest: ['#134e5e', '#2d6a5f'], // 松绿
@@ -18,9 +20,10 @@ const THEMES = {
 
 const themeNames = Object.keys(THEMES);
 
-const colors = computed(() => {
+const colors = computed<GradientPair>(() => {
   const banner = frontmatter.value?.banner ?? {};
-  if (banner.theme && THEMES[banner.theme]) return THEMES[banner.theme];
+  const theme = typeof banner === 'object' ? banner.theme : undefined;
+  if (typeof theme === 'string' && THEMES[theme]) return THEMES[theme];
   const key = page.value?.relativePath || frontmatter.value?.title || 'post';
   return THEMES[themeNames[hashString(key) % themeNames.length]];
 });

@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useData } from 'vitepress';
 import { resolveBannerImage } from '../support/banner';
@@ -20,7 +20,7 @@ const FADE_DURATION = 600;
 const baseSrc = ref(src.value);
 const incomingSrc = ref('');
 const incomingVisible = ref(false);
-let fadeTimer = null;
+let fadeTimer: ReturnType<typeof setTimeout> | undefined;
 
 watch(src, (next) => {
   if (!next || next === baseSrc.value || next === incomingSrc.value) return;
@@ -35,7 +35,7 @@ function onIncomingLoad() {
   fadeTimer = setTimeout(commitIncoming, FADE_DURATION + 100);
 }
 
-function onIncomingTransitionEnd(event) {
+function onIncomingTransitionEnd(event: TransitionEvent) {
   if (event.propertyName === 'opacity') commitIncoming();
 }
 

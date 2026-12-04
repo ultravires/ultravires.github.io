@@ -16,9 +16,11 @@ const EXCLUDE_DIRS = new Set([
   'archive',
   'public'
 ]);
-const STYLES = ['particle', 'gradient', 'image'];
+const STYLES = ['particle', 'gradient', 'image'] as const;
 
-function hashString(str) {
+type BannerStyle = (typeof STYLES)[number];
+
+function hashString(str: string): number {
   let hash = 0;
   for (let i = 0; i < str.length; i++) {
     hash = (hash * 31 + str.charCodeAt(i)) | 0;
@@ -26,7 +28,7 @@ function hashString(str) {
   return Math.abs(hash);
 }
 
-function* walk(dir) {
+function* walk(dir: string): Generator<string> {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) {
@@ -37,15 +39,15 @@ function* walk(dir) {
   }
 }
 
-function processFile(file) {
+function processFile(file: string): string | null {
   const rel = relative(SRC, file);
   const content = readFileSync(file, 'utf8');
   const match = content.match(/^---\n([\s\S]*?)\n---\n/);
   if (!match) return null;
 
   const lines = match[1].split('\n');
-  const kept = [];
-  let imageUrl = null;
+  const kept: string[] = [];
+  let imageUrl: string | null = null;
   let blur = false;
 
   for (let i = 0; i < lines.length; i++) {
@@ -64,9 +66,11 @@ function processFile(file) {
   }
 
   // baidu 跳转图床地址已失效，直接丢弃改用随机图
-  if (imageUrl && imageUrl.includes('image.baidu.com')) imageUrl = null;
+  if (imageUrl?.includes('image.baidu.com')) imageUrl = null;
 
-  const style = imageUrl ? 'image' : STYLES[hashString(rel) % STYLES.length];
+  const style: BannerStyle = imageUrl
+    ? 'image'
+    : STYLES[hashString(rel) % STYLES.length];
 
   const bannerLines = ['banner:', `  style: ${style}`];
   if (imageUrl) bannerLines.push(`  image: ${imageUrl}`);

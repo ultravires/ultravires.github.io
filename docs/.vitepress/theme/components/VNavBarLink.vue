@@ -1,11 +1,19 @@
 <script lang="ts" setup>
-import { useData, type DefaultTheme } from 'vitepress';
+import { useData } from 'vitepress';
 import { isActive } from '../support/utils';
 import VLink from './VLink.vue';
 import VNavBarDropdown from './VNavBarDropdown.vue';
 
+/** 导航项：既可能是普通链接，也可能是带有子项的下拉分组 */
+interface NavBarItem {
+  text: string;
+  link?: string;
+  activeMatch?: string;
+  items?: NavBarItem[];
+}
+
 defineProps<{
-  item: DefaultTheme.NavItemWithLink;
+  item: NavBarItem;
 }>();
 
 const { page } = useData();

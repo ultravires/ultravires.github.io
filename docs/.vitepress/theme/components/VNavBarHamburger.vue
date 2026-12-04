@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { useMediaQuery, useScroll, useScrollLock } from '@vueuse/core';
 import { useData, useRouter } from 'vitepress';
 import { computed, onUnmounted, ref, watch } from 'vue';

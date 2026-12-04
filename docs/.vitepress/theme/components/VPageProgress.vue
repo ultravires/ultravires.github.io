@@ -6,9 +6,9 @@ const progress = ref<number>(0);
 
 const updateProgress = () => {
   const animation = progressRef.value?.getAnimations()[0];
-  if (animation && animation.currentTime) {
-    progress.value = animation.currentTime.value;
-    console.log(progress.value);
+  const currentTime = animation?.currentTime;
+  if (typeof currentTime === 'number') {
+    progress.value = currentTime;
   }
   requestAnimationFrame(updateProgress);
 };

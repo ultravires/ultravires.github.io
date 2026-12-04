@@ -12,12 +12,3 @@ interface Document {
     skip: () => void;
   };
 }
-
-// 单文件组件（.vue）在 tsc 下没有类型信息，统一按任意模块处理。
-// 需要对 .vue 内部做类型检查时可改用 vue-tsc。
-declare module '*.vue' {
-  import type { DefineComponent } from 'vue';
-
-  const component: DefineComponent<{}, {}, any>;
-  export default component;
-}

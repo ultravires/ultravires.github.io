@@ -24,13 +24,74 @@ const KV_KEYS = {
   overview: 'overview',
   topPages: 'top-pages',
   profile: 'profile',
-  // 页面路径 → { pv, uv, title } 映射（受访页快照，近 30 天，最多 100 条）
+  // 页面路径 → { pv, uv } 映射（受访页快照，近 30 天，最多 100 条）
   pageviews: 'pageviews'
-};
+} as const;
+
+interface Env {
+  STATS_KV: KVNamespace;
+  LA_ACCESS_KEY?: string;
+  LA_SECRET_KEY?: string;
+}
+
+interface TopPageItem {
+  path: string;
+  title: string | null;
+  pv: number;
+  uv: number;
+}
+
+interface RatioItem {
+  name: string;
+  ratio: number;
+}
+
+interface PageViewRecord {
+  pv: number;
+  uv: number;
+}
+
+/** 51.la 开放数据 API 的通用响应包装 */
+interface LaOpenResponse<T> {
+  success?: boolean;
+  code?: number | string;
+  message?: string;
+  bean?: T;
+  data?: T;
+}
+
+/** /overview/get 返回的 bean */
+interface OverviewBean {
+  curPv?: unknown;
+  curUv?: unknown;
+  beforePv?: unknown;
+  beforeUv?: unknown;
+  totalPv?: unknown;
+  totalUv?: unknown;
+}
+
+/** /content/listInterview 返回的页面条目 */
+interface RawPageItem {
+  path?: unknown;
+  title?: unknown;
+  pv?: unknown;
+  uv?: unknown;
+}
+
+/** /online/data 返回的 bean */
+interface OnlineBean {
+  totalCount?: unknown;
+  topList?: unknown;
+}
+
+/** /online/data 中来源/地域/终端列表的条目 */
+interface RawRatioItem {
+  name?: unknown;
+  value?: unknown;
+}
 
 export default {
-  /** @param {Request} request @param {WorkerEnv} env */
-  async fetch(request, env) {
+  async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin') ?? '';
 
@@ -61,23 +122,25 @@ export default {
   },
 
   // Cron Trigger：每 2 天拉取一次快照（见 wrangler.toml triggers）
-  /** @param {ScheduledEvent} _event @param {WorkerEnv} env @param {ExecutionContext} ctx */
-  async scheduled(_event, env, ctx) {
+  async scheduled(
+    _event: ScheduledEvent,
+    env: Env,
+    ctx: ExecutionContext
+  ): Promise<void> {
     ctx.waitUntil(collectAll(env));
   }
-};
+} satisfies WorkerHandler<Env>;
 
 // ---- 快照采集：一次 6 个 API 调用 ----
 
-/** @param {WorkerEnv} env */
-async function collectAll(env) {
+async function collectAll(env: Env) {
   const endDay = cstDate(0);
   const startDay = cstDate(-29);
 
   const [overviewRes, interviewRes, terminalRes, srcRes, regionRes, activeRes] =
     await Promise.all([
-      fetchLaApi('/overview/get', {}, env),
-      fetchLaApi(
+      fetchLaApi<OverviewBean>('/overview/get', {}, env),
+      fetchLaApi<RawPageItem[]>(
         '/content/listInterview',
         {
           startDay,
@@ -87,10 +150,22 @@ async function collectAll(env) {
         },
         env
       ),
-      fetchLaApi('/online/data', { type: 'TERMINAL', minute: 30 }, env),
-      fetchLaApi('/online/data', { type: 'SRC', minute: 30 }, env),
-      fetchLaApi('/online/data', { type: 'REGION', minute: 30 }, env),
-      fetchLaApi('/online/data', { type: 'ACTIVE_USER', minute: 5 }, env)
+      fetchLaApi<OnlineBean>(
+        '/online/data',
+        { type: 'TERMINAL', minute: 30 },
+        env
+      ),
+      fetchLaApi<OnlineBean>('/online/data', { type: 'SRC', minute: 30 }, env),
+      fetchLaApi<OnlineBean>(
+        '/online/data',
+        { type: 'REGION', minute: 30 },
+        env
+      ),
+      fetchLaApi<OnlineBean>(
+        '/online/data',
+        { type: 'ACTIVE_USER', minute: 5 },
+        env
+      )
     ]);
 
   const bean = overviewRes.bean ?? {};
@@ -102,36 +177,23 @@ async function collectAll(env) {
     updatedAt: new Date().toISOString()
   };
 
-  /** @type {Array<{ path: string, title: string | null, pv: number, uv: number }>} */
-  const pages = (Array.isArray(interviewRes.data) ? interviewRes.data : [])
-    .map(
-      /**
-       * @param {any} item
-       * @returns {{ path: string, title: string | null, pv: number, uv: number }}
-       */
-      (item) => ({
-        path: String(item?.path ?? ''),
-        title: item?.title ? String(item.title) : null,
-        pv: num(item?.pv),
-        uv: num(item?.uv)
-      })
-    )
-    .filter(
-      /**
-       * @param {{ path: string }} item
-       */
-      (item) => item.path
-    )
-    .sort(
-      /**
-       * @param {{ pv: number }} a
-       * @param {{ pv: number }} b
-       */
-      (a, b) => b.pv - a.pv
-    );
+  const pages: TopPageItem[] = (
+    Array.isArray(interviewRes.data) ? interviewRes.data : []
+  )
+    .map((item) => ({
+      path: String(item?.path ?? ''),
+      title: item?.title ? String(item.title) : null,
+      pv: num(item?.pv),
+      uv: num(item?.uv)
+    }))
+    .filter((item) => item.path)
+    .sort((a, b) => b.pv - a.pv);
 
   const pageviews = Object.fromEntries(
-    pages.map((item) => [item.path, { pv: item.pv, uv: item.uv }])
+    pages.map((item): [string, PageViewRecord] => [
+      item.path,
+      { pv: item.pv, uv: item.uv }
+    ])
   );
 
   const profile = {
@@ -152,12 +214,11 @@ async function collectAll(env) {
 
 // ---- 51.la 开放数据 API（POST + JSON，签名 = SHA256HEX 大写） ----
 
-/**
- * @param {string} path
- * @param {Record<string, unknown>} params
- * @param {WorkerEnv} env
- */
-async function fetchLaApi(path, params, env) {
+async function fetchLaApi<T>(
+  path: string,
+  params: Record<string, unknown>,
+  env: Env
+): Promise<LaOpenResponse<T>> {
   const accessKey = env.LA_ACCESS_KEY;
   const secretKey = env.LA_SECRET_KEY;
   if (!accessKey || !secretKey) {
@@ -180,7 +241,9 @@ async function fetchLaApi(path, params, env) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
   });
-  const data = await response.json().catch(() => null);
+  const data = (await response
+    .json()
+    .catch(() => null)) as LaOpenResponse<T> | null;
   if (!response.ok || !data || data.success !== true) {
     throw new Error(
       `51.la ${path} 调用失败: ${data?.code ?? response.status} ${data?.message ?? ''}`
@@ -190,13 +253,12 @@ async function fetchLaApi(path, params, env) {
 }
 
 // 原始签名串按字典序拼装：accessKey&nonce&secretKey&timestamp，SHA256HEX 后大写
-/**
- * @param {string} accessKey
- * @param {string} nonce
- * @param {string} secretKey
- * @param {string} timestamp
- */
-async function sign(accessKey, nonce, secretKey, timestamp) {
+async function sign(
+  accessKey: string,
+  nonce: string,
+  secretKey: string,
+  timestamp: string
+): Promise<string> {
   const raw = `accessKey=${accessKey}&nonce=${nonce}&secretKey=${secretKey}&timestamp=${timestamp}`;
   const digest = await crypto.subtle.digest(
     'SHA-256',
@@ -210,8 +272,11 @@ async function sign(accessKey, nonce, secretKey, timestamp) {
 
 // ---- 各 GET 端点：只读 KV ----
 
-/** @param {WorkerEnv} env @param {string} key @param {string} origin */
-async function serveKv(env, key, origin) {
+async function serveKv(
+  env: Env,
+  key: string,
+  origin: string
+): Promise<Response> {
   const text = await env.STATS_KV.get(key);
   if (!text) {
     return json(
@@ -225,8 +290,11 @@ async function serveKv(env, key, origin) {
   return new Response(text, { status: 200, headers });
 }
 
-/** @param {WorkerEnv} env @param {URL} url @param {string} origin */
-async function serveTopPages(env, url, origin) {
+async function serveTopPages(
+  env: Env,
+  url: URL,
+  origin: string
+): Promise<Response> {
   const limit = clampInt(url.searchParams.get('limit'), 10, 1, 50);
   const text = await env.STATS_KV.get(KV_KEYS.topPages);
   if (!text) {
@@ -236,12 +304,15 @@ async function serveTopPages(env, url, origin) {
       origin
     );
   }
-  const { pages } = JSON.parse(text);
+  const { pages } = JSON.parse(text) as { pages?: TopPageItem[] };
   return json({ pages: (pages ?? []).slice(0, limit) }, 200, origin);
 }
 
-/** @param {WorkerEnv} env @param {URL} url @param {string} origin */
-async function servePageView(env, url, origin) {
+async function servePageView(
+  env: Env,
+  url: URL,
+  origin: string
+): Promise<Response> {
   const path = url.searchParams.get('path');
   if (!path || !path.startsWith('/')) {
     return json(
@@ -251,7 +322,9 @@ async function servePageView(env, url, origin) {
     );
   }
   const text = await env.STATS_KV.get(KV_KEYS.pageviews);
-  const pageviews = text ? JSON.parse(text) : {};
+  const pageviews = text
+    ? (JSON.parse(text) as Record<string, PageViewRecord>)
+    : {};
   const record = pageviews[path] ?? pageviews[path.replace(/\/$/, '')];
   if (!record) {
     // 不在近 30 天受访页快照中，前台据此静默隐藏阅读数
@@ -261,8 +334,11 @@ async function servePageView(env, url, origin) {
 }
 
 // 手动刷新快照：携带 SecretKey 作为令牌，注意每次刷新消耗 6 次 API 配额
-/** @param {WorkerEnv} env @param {string | null} token @param {string} origin */
-async function handleRefresh(env, token, origin) {
+async function handleRefresh(
+  env: Env,
+  token: string | null,
+  origin: string
+): Promise<Response> {
   if (!env.LA_SECRET_KEY || token !== env.LA_SECRET_KEY) {
     return json({ error: 'unauthorized' }, 401, origin);
   }
@@ -284,43 +360,39 @@ async function handleRefresh(env, token, origin) {
 
 // ---- 工具函数 ----
 
-/** @param {unknown} list */
-function toRatios(list) {
+function toRatios(list: unknown): RatioItem[] {
   if (!Array.isArray(list) || list.length === 0) return [];
-  const total = list.reduce((sum, item) => sum + num(item?.value), 0);
-  return list.slice(0, 10).map((item) => ({
+  const items = list as RawRatioItem[];
+  const total = items.reduce((sum, item) => sum + num(item?.value), 0);
+  return items.slice(0, 10).map((item) => ({
     name: String(item?.name ?? '未知'),
     ratio: total > 0 ? Math.min(1, num(item?.value) / total) : 0
   }));
 }
 
 // 按北京时间（UTC+8）取 YYYY-MM-DD，offsetDays 为相对今天的天数偏移
-/** @param {number} offsetDays */
-function cstDate(offsetDays) {
+function cstDate(offsetDays: number): string {
   const ms = Date.now() + 8 * 3600 * 1000 + offsetDays * 24 * 3600 * 1000;
   return new Date(ms).toISOString().slice(0, 10);
 }
 
-/** @param {unknown} value */
-function num(value) {
+function num(value: unknown): number {
   const n = Number(value);
   return Number.isFinite(n) ? n : 0;
 }
 
-/**
- * @param {string | null} value
- * @param {number} fallback
- * @param {number} min
- * @param {number} max
- */
-function clampInt(value, fallback, min, max) {
+function clampInt(
+  value: string | null,
+  fallback: number,
+  min: number,
+  max: number
+): number {
   const n = Number.parseInt(value ?? '', 10);
   if (!Number.isFinite(n)) return fallback;
   return Math.min(max, Math.max(min, n));
 }
 
-/** @param {string} origin */
-function corsHeaders(origin) {
+function corsHeaders(origin: string): Headers {
   const headers = new Headers({
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, X-Refresh-Token',
@@ -333,12 +405,7 @@ function corsHeaders(origin) {
   return headers;
 }
 
-/**
- * @param {unknown} data
- * @param {number} status
- * @param {string} origin
- */
-function json(data, status, origin) {
+function json(data: unknown, status: number, origin: string): Response {
   const headers = corsHeaders(origin);
   headers.set('Content-Type', 'application/json; charset=utf-8');
   return new Response(JSON.stringify(data), { status, headers });

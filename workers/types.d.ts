@@ -23,9 +23,16 @@ interface ScheduledEvent {
   scheduledTime: number;
 }
 
-/** Worker 绑定的资源与密钥 */
-interface WorkerEnv {
-  STATS_KV: KVNamespace;
-  LA_ACCESS_KEY?: string;
-  LA_SECRET_KEY?: string;
+/** Worker 入口模块的约定 */
+interface WorkerHandler<Env = Record<string, never>> {
+  fetch?(
+    request: Request,
+    env: Env,
+    ctx: ExecutionContext
+  ): Response | Promise<Response>;
+  scheduled?(
+    event: ScheduledEvent,
+    env: Env,
+    ctx: ExecutionContext
+  ): void | Promise<void>;
 }

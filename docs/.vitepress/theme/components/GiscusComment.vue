@@ -4,6 +4,7 @@ import { useRoute } from 'vitepress';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 const route = useRoute();
+const routePath = computed(() => route.path);
 
 // 站点暗色模式挂在 <html data-theme> 上（见 useTheme.ts），而非 VitePress 的 .dark class
 const isDark = ref(false);
@@ -47,7 +48,7 @@ const giscusTheme = computed(() => {
     class="mt-6 rounded-xl border border-slate-200 bg-white px-8 py-6 max-sm:px-5 dark:border-neutral-700 dark:bg-neutral-800"
   >
     <Giscus
-      :key="route.path"
+      :key="routePath"
       host="https://giscus.ultravires.me"
       repo="ultravires/ultravires.github.io"
       repo-id="R_kgDOHMWLag"

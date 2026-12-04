@@ -1,14 +1,10 @@
-<script setup>
+<script setup lang="ts">
 import { withBase } from 'vitepress';
+import type { Post } from '../posts.data';
 
-defineProps({
-  post: {
-    type: Object,
-    required: true
-  }
-});
+defineProps<{ post: Post }>();
 
-const darkGradients = [
+const darkGradients: readonly (readonly string[])[] = [
   ['#2b5876', '#4e4376'],
   ['#1e3c72', '#2a5298'],
   ['#4b134f', '#c94b4b'],
@@ -43,7 +39,6 @@ function applyRandomGradient() {
       "
       loading="lazy"
       draggable="false"
-      @load="handleImageLoaded"
     />
     <figcaption
       v-else-if="typeof post.cover === 'object' && post.cover.text"

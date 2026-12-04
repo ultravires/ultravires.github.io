@@ -6,6 +6,9 @@ import { createContentLoader } from 'vitepress';
 dayjs.extend(relativeTime);
 dayjs.locale('zh-cn');
 
+/** 封面：图片地址，或 frontmatter 中的文字/图片对象 */
+export type PostCover = string | { text?: string; url?: string };
+
 export interface Post {
   title: string;
   url: string;
@@ -18,7 +21,7 @@ export interface Post {
     string: string;
   };
   excerpt: string | undefined;
-  cover: string | undefined;
+  cover: PostCover | undefined;
   /** frontmatter.banner 原始值，供 Banner 预加载解析样式与背景图 */
   banner: unknown;
 }

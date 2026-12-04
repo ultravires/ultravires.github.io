@@ -8,8 +8,7 @@ const UPSTREAM_HOST = 'giscus.app';
 const PASSTHROUGH_PATHS = ['/api/oauth/authorize'];
 
 export default {
-  /** @param {Request} request */
-  async fetch(request) {
+  async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
     const selfOrigin = url.origin;
 
@@ -53,4 +52,4 @@ export default {
       headers: out
     });
   }
-};
+} satisfies WorkerHandler;

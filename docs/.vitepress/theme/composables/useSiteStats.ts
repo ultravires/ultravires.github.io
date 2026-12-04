@@ -1,4 +1,4 @@
-import { onMounted, ref, type Ref } from 'vue';
+import { onMounted, ref, shallowRef, type Ref } from 'vue';
 
 // 统计数据由 la-stats-proxy worker 提供（见 workers/la-stats-proxy），
 // 本地联调可用 VITE_STATS_API=http://localhost:8787 指向 wrangler dev
@@ -46,7 +46,7 @@ export async function requestStats<T>(endpoint: string): Promise<T> {
 }
 
 function useStatsFetch<T>(endpoint: string): StatsFetchResult<T> {
-  const data = ref<T | null>(null) as Ref<T | null>;
+  const data = shallowRef<T | null>(null);
   const loading = ref(true);
   const failed = ref(false);
 

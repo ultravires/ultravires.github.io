@@ -1,17 +1,25 @@
-<script setup>
+<script setup lang="ts">
 import { computed, ref } from 'vue';
 
-const props = defineProps({
-  // 模糊强度
-  blur: { type: Number, default: 30 },
-  // 饱和度 (iOS 风格建议 150% - 250%)
-  saturation: { type: Number, default: 200 },
-  // 亮度
-  brightness: { type: Number, default: 0.9 },
-  // 是否显示噪点纹理
-  showGrain: { type: Boolean, default: true },
-  // 玻璃底色倾向：auto 跟随站点明暗主题；dark 强制深色玻璃（用于横幅上的白色前景）
-  tone: { type: String, default: 'auto' }
+interface Props {
+  /** 模糊强度 */
+  blur?: number;
+  /** 饱和度 (iOS 风格建议 150% - 250%) */
+  saturation?: number;
+  /** 亮度 */
+  brightness?: number;
+  /** 是否显示噪点纹理 */
+  showGrain?: boolean;
+  /** 玻璃底色倾向：auto 跟随站点明暗主题；dark 强制深色玻璃（用于横幅上的白色前景） */
+  tone?: 'auto' | 'dark';
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  blur: 30,
+  saturation: 200,
+  brightness: 0.9,
+  showGrain: true,
+  tone: 'auto'
 });
 
 const rotateX = ref(0);

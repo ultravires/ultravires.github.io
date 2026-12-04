@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { formatDate } from '@theme/support/utils';
 import { useData } from 'vitepress';
 import VIconTime from '../assets/svg/time.svg?component';

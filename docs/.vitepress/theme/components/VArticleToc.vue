@@ -3,7 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { onContentUpdated, useData } from 'vitepress';
 import VTooltip from './VTooltip.vue';
 import { getHeaders } from '../composables/outline.js';
-import { throttleAndDebounce } from '../support/utils.js';
+import { throttleAndDebounce } from '../support/utils';
 
 const { frontmatter, theme } = useData();
 
@@ -53,8 +53,7 @@ const panelIndent = (level: number) => `${8 + (level - minLevel.value) * 14}px`;
 onContentUpdated(() => {
   // 尊重文章显式关闭目录的情况
   const outline = frontmatter.value.outline ?? theme.value.outline;
-  headers.value =
-    outline === false ? [] : (getHeaders([1, 6]) as unknown as TocItem[]);
+  headers.value = outline === false ? [] : getHeaders([1, 6]);
   expanded.value = false;
   activeId.value = null;
   nextTick(setActiveLink);

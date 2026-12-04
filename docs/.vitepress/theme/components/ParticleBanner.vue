@@ -11,21 +11,35 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
 import VWave from './VWave.vue';
 
-const props = defineProps({
-  speed: { type: Number, default: 1.0 },
-  overlayOpacity: { type: Number, default: 0.5 } // 控制内容层背景深度
-});
+const props = withDefaults(
+  defineProps<{
+    speed?: number;
+    /** 控制内容层背景深度 */
+    overlayOpacity?: number;
+  }>(),
+  {
+    speed: 1.0,
+    overlayOpacity: 0.5
+  }
+);
 
-const container = ref(null);
-const canvasEl = ref(null);
-let gl, program, animationFrame;
-let uniforms = {};
+type UniformLocations = Record<
+  'res' | 'time' | 'speed',
+  WebGLUniformLocation | null
+>;
+
+const container = ref<HTMLElement | null>(null);
+const canvasEl = ref<HTMLCanvasElement | null>(null);
+let gl: WebGLRenderingContext | null = null;
+let program: WebGLProgram | null = null;
+let animationFrame = 0;
+let uniforms: UniformLocations = { res: null, time: null, speed: null };
 let start = performance.now();
-let mediaQuery;
+let mediaQuery: MediaQueryList | undefined;
 
 // --- 着色器源码 ---
 const vertSrc = `
@@ -69,19 +83,24 @@ const fragSrc = `
 // --- WebGL 逻辑 ---
 const initGL = () => {
   const canvas = canvasEl.value;
-  gl = canvas.getContext('webgl');
-  if (!gl) return;
+  if (!canvas) return;
+  const context = canvas.getContext('webgl');
+  if (!context) return;
+  gl = context;
 
-  const compile = (src, type) => {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    return s;
+  const compile = (src: string, type: number): WebGLShader => {
+    const shader = gl!.createShader(type);
+    if (!shader) throw new Error('无法创建 WebGL shader');
+    gl!.shaderSource(shader, src);
+    gl!.compileShader(shader);
+    return shader;
   };
 
   const vs = compile(vertSrc, gl.VERTEX_SHADER);
   const fs = compile(fragSrc, gl.FRAGMENT_SHADER);
-  program = gl.createProgram();
+  const created = gl.createProgram();
+  if (!created) return;
+  program = created;
   gl.attachShader(program, vs);
   gl.attachShader(program, fs);
   gl.linkProgram(program);
@@ -107,19 +126,23 @@ const initGL = () => {
 };
 
 const resize = () => {
-  if (!canvasEl.value || !container.value) return;
+  const canvas = canvasEl.value;
+  const containerEl = container.value;
+  if (!canvas || !containerEl || !gl) return;
   const dpr = window.devicePixelRatio || 1;
-  const { width, height } = container.value.getBoundingClientRect();
-  canvasEl.value.width = width * dpr;
-  canvasEl.value.height = height * dpr;
-  gl.viewport(0, 0, canvasEl.value.width, canvasEl.value.height);
+  const { width, height } = containerEl.getBoundingClientRect();
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  gl.viewport(0, 0, canvas.width, canvas.height);
 };
 
 const draw = () => {
+  const canvas = canvasEl.value;
+  if (!gl || !canvas) return;
   const now = performance.now();
   const t = (now - start) * 0.001;
 
-  gl.uniform2f(uniforms.res, canvasEl.value.width, canvasEl.value.height);
+  gl.uniform2f(uniforms.res, canvas.width, canvas.height);
   gl.uniform1f(uniforms.time, t);
   gl.uniform1f(uniforms.speed, props.speed);
 
@@ -129,8 +152,10 @@ const draw = () => {
 
 // 减少动态偏好：只渲染一帧静态画面
 const renderStatic = () => {
+  const canvas = canvasEl.value;
+  if (!gl || !canvas) return;
   cancelAnimationFrame(animationFrame);
-  gl.uniform2f(uniforms.res, canvasEl.value.width, canvasEl.value.height);
+  gl.uniform2f(uniforms.res, canvas.width, canvas.height);
   gl.uniform1f(uniforms.time, 12.0);
   gl.uniform1f(uniforms.speed, props.speed);
   gl.drawArrays(gl.TRIANGLES, 0, 3);

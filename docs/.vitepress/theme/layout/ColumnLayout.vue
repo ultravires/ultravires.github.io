@@ -1,15 +1,15 @@
-<script setup>
+<script setup lang="ts">
 import PageContainer from '@theme/components/PageContainer.vue';
 import VPostList from '@theme/components/VPostList.vue';
-import { useData } from 'vitepress';
+import { useData, type DefaultTheme } from 'vitepress';
 import { computed } from 'vue';
-import { data as posts } from '../posts.data.ts';
-import { isActive } from '../support/utils.js';
+import { data as posts } from '../posts.data';
+import { isActive } from '../support/utils';
 
 const { frontmatter, page, theme } = useData();
 
 // 获取当前页面的分类 - 使用 computed 保持响应性
-const currentPageCategories = computed(
+const currentPageCategories = computed<string[]>(
   () => frontmatter.value.categories || []
 );
 
@@ -25,9 +25,15 @@ const filteredPosts = computed(() => {
 });
 
 // 专栏列表取自导航配置中的「专栏」分组，保持单一数据源
-const columns = computed(() => {
-  const group = (theme.value.nav || []).find((item) => item.text === '专栏');
-  return group?.items || [];
+const columns = computed<DefaultTheme.NavItemWithLink[]>(() => {
+  const nav = (theme.value.nav ?? []) as DefaultTheme.NavItem[];
+  const group = nav.find(
+    (item): item is DefaultTheme.NavItemWithChildren =>
+      'text' in item && item.text === '专栏'
+  );
+  return (group?.items ?? []).filter(
+    (item): item is DefaultTheme.NavItemWithLink => 'link' in item
+  );
 });
 
 // 刊头标题优先使用 frontmatter.title，缺省时回退到第一个分类名
@@ -37,7 +43,7 @@ const columnTitle = computed(
 
 // 各页签的文章数量：页签文案与专栏分类同名，按分类命中数统计（与列表过滤规则一致）
 const postCountByColumn = computed(() => {
-  const countMap = new Map();
+  const countMap = new Map<string, number>();
   for (const { text } of columns.value) {
     countMap.set(
       text,
@@ -47,7 +53,7 @@ const postCountByColumn = computed(() => {
   return countMap;
 });
 
-const isCurrentColumn = (item) =>
+const isCurrentColumn = (item: DefaultTheme.NavItemWithLink) =>
   isActive(
     page.value.relativePath,
     item.activeMatch || item.link,
