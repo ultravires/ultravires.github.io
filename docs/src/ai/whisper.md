@@ -6,6 +6,10 @@ author:
 date: 2025-05-11
 categories:
   - 人工智能
+tags:
+  - Whisper
+  - 语音识别
+  - FFmpeg
 cover:
   text: 语音识别
 banner:
@@ -18,8 +22,6 @@ banner:
 ---
 
 [Whisper](https://github.com/openai/whisper) 是一种通用语音识别模型。它能够帮我们将音视频中的语音识别为文字。
-
----
 
 ## 方式一、使用虚拟环境
 

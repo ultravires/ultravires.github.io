@@ -8,6 +8,10 @@ author:
   email: x555666777@qq.com
 categories:
   - 前端领域
+tags:
+  - JavaScript
+  - 变量
+  - 作用域
 banner:
   style: image
   wave: false

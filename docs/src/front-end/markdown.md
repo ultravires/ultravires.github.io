@@ -1,22 +1,23 @@
 ---
-title: 自定义主题：Markdown 扩展
+title: VitePress Markdown 扩展速查
 date: 2024-05-22 17:17:58
 cover:
   text: Markdown 扩展
 tags:
   - Markdown
+  - VitePress
 categories:
-  - 程序人生
+  - 前端领域
 banner:
   style: image
   wave: false
 ---
 
-Markdown 是内容编辑的核心，该主题将主要支持维护 Markdown 语法。
+VitePress 在 markdown-it 的基础上扩展了一套 Markdown 语法。本文整理标题锚点、表格、容器、代码块、数学公式等常用写法，作为写作时的速查手册。
 
 ---
 
-# Markdown 扩展 {#markdown-extensions}
+> 本文内容参考 [VitePress 官方文档 · Markdown 扩展](https://vitepress.dev/zh/guide/markdown)，并结合本站配置整理。
 
 VitePress 带有内置的 Markdown 扩展。
 

@@ -3,6 +3,10 @@ title: 故障艺术字
 date: 2026-01-28 00:00:00
 categories:
   - 前端领域
+tags:
+  - CSS
+  - 动画
+  - 故障艺术
 banner:
   style: image
   wave: false

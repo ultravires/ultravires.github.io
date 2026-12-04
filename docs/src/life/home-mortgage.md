@@ -6,6 +6,10 @@ cover:
   # url: https://s2.loli.net/2024/12/06/aiuMCANY5DRj91f.webp
 categories:
   - 程序人生
+tags:
+  - 公积金
+  - 贷款
+  - 计算器
 banner:
   style: image
   blur: true
@@ -33,9 +37,11 @@ const 等额本金 = computed(() => {
 })
 </script>
 
-> 今天温柔的风归功于昨天的雨。
+本文整理武汉公积金贷款的可贷额度、契税与月供计算方式，并提供一个可交互的计算器：输入缴存基数、余额和贷款年限，即可快速估算。
 
 ---
+
+> 今天温柔的风归功于昨天的雨。
 
 ## 公积金贷款
 

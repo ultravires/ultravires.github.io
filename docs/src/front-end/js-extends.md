@@ -5,6 +5,10 @@ cover:
   text: 原型继承
 categories:
   - 前端领域
+tags:
+  - JavaScript
+  - 继承
+  - 原型链
 banner:
   style: image
   wave: false

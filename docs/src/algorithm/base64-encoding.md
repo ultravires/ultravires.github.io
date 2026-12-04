@@ -3,6 +3,10 @@ title: Base64 编码原理及代码实现
 date: 2024-12-09 15:13:50
 categories:
   - 算法题解
+tags:
+  - Base64
+  - 编码
+  - C
 banner:
   style: image
   wave: false
@@ -96,11 +100,10 @@ base64.h
 
 #include <stdlib.h>
 #include <string.h>
-#include <math.h>
 
-inline unsigned int BASE64_ENCODE_SIZE(unsigned int len)
-{ // 计算字符串加密后的长度（不包括填充字符 '='）
-    return ceil(len * 8 / 6);
+static inline unsigned int BASE64_ENCODE_SIZE(unsigned int len)
+{ // 计算编码后的总长度（包含填充字符 '='）
+    return ((len + 2) / 3) * 4;
 }
 
 unsigned char *base64encode(const unsigned char *str, unsigned int len);
@@ -117,8 +120,6 @@ base64.c
 
 #define CHARPAD '='
 
-extern inline unsigned int BASE64_ENCODE_SIZE(unsigned int);
-
 /* Base64 编码表 */
 static const unsigned char base64_table_encode[] = {
     'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H',
@@ -133,26 +134,31 @@ static const unsigned char base64_table_encode[] = {
 
 unsigned char *base64encode(const unsigned char *str, unsigned int len)
 {
-    int i = 0, j = 0, k = 0;
+    unsigned int i = 0, j = 0;
     unsigned int encodeSize = BASE64_ENCODE_SIZE(len);
-    unsigned char *result = (unsigned char *) malloc(sizeof(unsigned char) * encodeSize + 4);
+    unsigned char *result = (unsigned char *) malloc(encodeSize + 1);
 
-    result[encodeSize] = '\0'; /* 构造字符串 */
+    if (result == NULL)
+        return NULL;
 
-    for(i = 0, j = 0; i < encodeSize; i += 4, j += 3)
+    for (i = 0, j = 0; i < encodeSize; i += 4, j += 3)
     {
-        result[i] = base64_table_encode[(str[j] >> 2) & 0x3f];
+        unsigned int remain = len - j;
+        unsigned int b0 = str[j];
+        unsigned int b1 = remain > 1 ? str[j + 1] : 0;
+        unsigned int b2 = remain > 2 ? str[j + 2] : 0;
 
-        if (i + 1 >= encodeSize) break;
-        result[i+1] = base64_table_encode[((str[j] & 0x3) << 4) | ((str[j+1] >> 4) & 0xf)];
-
-        if (i + 2 >= encodeSize) break;
-        result[i+2] = base64_table_encode[((str[j+1] & 0xf) << 2) | ((str[j+2] >> 6) & 0x3)];
-
-        if (i + 3 >= encodeSize) break;
-        result[i+3] = base64_table_encode[(str[j+2] & 0x3f)];
+        result[i] = base64_table_encode[b0 >> 2];
+        result[i + 1] = base64_table_encode[((b0 & 0x03) << 4) | (b1 >> 4)];
+        result[i + 2] = remain > 1
+            ? base64_table_encode[((b1 & 0x0f) << 2) | (b2 >> 6)]
+            : CHARPAD;
+        result[i + 3] = remain > 2
+            ? base64_table_encode[b2 & 0x3f]
+            : CHARPAD;
     }
 
+    result[encodeSize] = '\0'; /* 构造字符串 */
     return result;
 }
 ```

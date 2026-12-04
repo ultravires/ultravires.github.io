@@ -2,9 +2,9 @@
 title: 滚动截图的核心实现：Vision 平移配准与增量拼接
 date: 2026-11-26
 categories:
-  - macOS
   - 后端领域
 tags:
+  - macOS
   - ScreenCaptureKit
   - Vision
   - 图像拼接

@@ -5,12 +5,16 @@ cover:
   text: MarkdownIt
 categories:
   - 前端领域
+tags:
+  - markdown-it
+  - Markdown
+  - 插件
 banner:
   style: image
   wave: false
 ---
 
-在工作中经常用到 markdown-it 这个库, 在此记录在使用 markdown-it 库时遇到的一些问题及解决方案。
+在工作中经常用到 markdown-it 这个库，在此记录使用过程中遇到的一些问题及解决方案。
 
 ---
 
@@ -26,4 +30,4 @@ md.use(markdownItFrontMatter, (fm) => {
 });
 ```
 
-- [ ] 使用 typescript 重写插件并发布到 npm
+> 后续计划：用 TypeScript 重写该插件并发布到 npm。

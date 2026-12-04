@@ -1,14 +1,18 @@
 ---
-title: 什么是 agent skills ？
+title: 什么是 Agent Skills？
 date: 2026-02-24 10:12:58
 categories:
   - 人工智能
+tags:
+  - Agent Skills
+  - AI Agent
+  - Claude
 banner:
   style: image
   wave: false
 ---
 
-[Agent Skills](https://agentskills.io/home) 是具有固定格式 “经验手册”。
+[Agent Skills](https://agentskills.io/home) 是 Anthropic 提出的一种开放文件格式，用固定结构的“经验手册”扩展 AI Agent 的能力。
 
 ---
 

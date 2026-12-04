@@ -3,6 +3,10 @@ title: Remotion：程序化视频创作框架
 date: 2026-03-14
 categories:
   - 前端领域
+tags:
+  - Remotion
+  - React
+  - 视频
 banner:
   style: image
   wave: false

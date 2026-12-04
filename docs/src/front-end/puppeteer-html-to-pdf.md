@@ -3,6 +3,10 @@ title: 利用 Puppeteer 实现 HTML 转 PDF
 date: 2025-10-09 15:13:50
 categories:
   - 前端领域
+tags:
+  - Puppeteer
+  - PDF
+  - Node.js
 banner:
   style: image
   wave: false
@@ -71,7 +75,7 @@ export const html2pdf = async (html: string): Promise<Buffer> => {
   });
 
   const page = await browser.newPage();
-  await page.setContent(processedHtml, {
+  await page.setContent(html, {
     waitUntil: 'networkidle0'
   });
   await setTimeout(1000); // 等待布局稳定

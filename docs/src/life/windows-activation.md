@@ -7,6 +7,10 @@ cover:
 aside: true
 categories:
   - 程序人生
+tags:
+  - Windows
+  - 激活
+  - KMS
 banner:
   style: image
   blur: true

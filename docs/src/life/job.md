@@ -3,6 +3,10 @@ title: 求职渠道大全
 date: 2025-06-27 17:56
 categories:
   - 程序人生
+tags:
+  - 求职
+  - 招聘
+  - 职业
 cover:
   text: 求职渠道
 banner:

@@ -3,6 +3,9 @@ title: 常用 Git 命令
 date: 2026-06-15
 categories:
   - 程序人生
+tags:
+  - Git
+  - 版本控制
 cover:
   text: Git 命令
 banner:

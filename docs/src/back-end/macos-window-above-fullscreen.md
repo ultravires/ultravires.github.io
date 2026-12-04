@@ -2,8 +2,12 @@
 title: macOS 让窗口悬浮在全屏应用之上
 date: 2026-09-23
 categories:
-  - macOS
   - 后端领域
+tags:
+  - macOS
+  - Swift
+  - SwiftUI
+  - NSWindow
 banner:
   style: image
   wave: false

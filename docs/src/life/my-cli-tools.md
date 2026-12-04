@@ -3,6 +3,10 @@ title: 我的常用命令行工具
 date: 2026-04-01
 categories:
   - 程序人生
+tags:
+  - CLI
+  - 终端
+  - 工具
 banner:
   style: image
   wave: false

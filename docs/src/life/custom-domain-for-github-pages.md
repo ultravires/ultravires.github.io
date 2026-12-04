@@ -1,8 +1,12 @@
 ---
-title: Github Pages 自定义域名
+title: GitHub Pages 自定义域名
 date: 2026-01-29 00:00:00
 categories:
   - 程序人生
+tags:
+  - GitHub Pages
+  - 域名
+  - DNS
 banner:
   style: image
   wave: false

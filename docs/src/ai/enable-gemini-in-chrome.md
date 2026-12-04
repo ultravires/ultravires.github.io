@@ -27,7 +27,7 @@ Google 自 Chrome 149 起深度集成了 Gemini，包括 DevTools 中的 AI assi
 
 参考文章：[开启 Gemini in Chrome 中的 AI Innovations 体验](https://cherysunzhang.com/2026/01/enable-gemini-in-chrome-and-experience-ai-innovations/)
 
-**前置条件**：网络环境可以访问 Gemini 服务（需配置 VPN 且出口 IP 位于支持地区）。本文测试环境为 macOS 26（Sequoia），VPN 出口位于 Los Angeles, US（IT7 Networks, ASN 25820）。
+**前置条件**：网络环境可以访问 Gemini 服务（需配置 VPN 且出口 IP 位于支持地区）。本文测试环境为 macOS 26（Tahoe），VPN 出口位于 Los Angeles, US（IT7 Networks, ASN 25820）。
 
 ## 1. 修改 Local State 文件
 

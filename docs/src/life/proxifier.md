@@ -1,8 +1,12 @@
 ---
-title: Proxifier
+title: 用 Proxifier 代理无法设置代理的程序
 date: 2026-03-09
 categories:
   - 程序人生
+tags:
+  - Proxifier
+  - 代理
+  - 网络
 banner:
   style: image
   wave: false
@@ -12,9 +16,7 @@ banner:
 
 ---
 
-## 激活码
-
-https://gist.github.com/montasim/11e313f82dc6c2aea28298941158429f
+> Proxifier 是付费软件，请通过[官网](https://www.proxifier.com/)购买授权。本文只记录配置方法。
 
 ## 代理 Antigravity
 
