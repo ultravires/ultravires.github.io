@@ -67,7 +67,7 @@ blogwatcher read-all           # 全部标记已读
 
 配合 cron 每天早上扫描一次：
 
-```cron
+```sh
 0 9 * * * /opt/homebrew/bin/blogwatcher scan -s
 ```
 
