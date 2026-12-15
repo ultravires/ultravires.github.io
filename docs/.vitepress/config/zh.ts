@@ -63,6 +63,11 @@ function nav(): DefaultTheme.NavItem[] {
       activeMatch: `^/link/`
     },
     {
+      text: '实验室',
+      link: '/lab/',
+      activeMatch: `^/lab/`
+    },
+    {
       text: '专栏',
       activeMatch: `^/(life|algorithm|front-end|back-end|ai)/`,
       items: [

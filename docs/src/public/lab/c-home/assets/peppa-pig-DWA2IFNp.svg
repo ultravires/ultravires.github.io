@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="840" viewBox="0 0 1210 840">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7acdf2"/>
+      <stop offset="0.62" stop-color="#c4ecff"/>
+      <stop offset="1" stop-color="#eafaff"/>
+    </linearGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a6db86"/>
+      <stop offset="1" stop-color="#7fc76b"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#84ce68"/>
+      <stop offset="1" stop-color="#58a955"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f24c5b"/>
+      <stop offset="1" stop-color="#cc1d33"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f489b0" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#f489b0" stop-opacity="0.65"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="1210" height="840" fill="url(#sky)"/>
+
+  <!-- 太阳 -->
+  <g transform="translate(1042 138)">
+    <g stroke="#ffe066" stroke-width="11" stroke-linecap="round">
+      <line x1="0" y1="-86" x2="0" y2="-110"/>
+      <line x1="61" y1="-61" x2="78" y2="-78"/>
+      <line x1="86" y1="0" x2="110" y2="0"/>
+      <line x1="61" y1="61" x2="78" y2="78"/>
+      <line x1="0" y1="86" x2="0" y2="110"/>
+      <line x1="-61" y1="61" x2="-78" y2="78"/>
+      <line x1="-86" y1="0" x2="-110" y2="0"/>
+      <line x1="-61" y1="-61" x2="-78" y2="-78"/>
+    </g>
+    <circle r="64" fill="#ffe066"/>
+    <circle r="52" fill="#ffeb99"/>
+  </g>
+
+  <!-- 云朵 -->
+  <g fill="#ffffff" opacity="0.94">
+    <g transform="translate(152 128)">
+      <circle cx="-62" cy="10" r="34"/>
+      <circle cx="-18" cy="-14" r="46"/>
+      <circle cx="38" cy="-2" r="40"/>
+      <circle cx="80" cy="16" r="28"/>
+      <rect x="-62" y="12" width="142" height="32" rx="16"/>
+    </g>
+    <g transform="translate(408 86) scale(0.72)">
+      <circle cx="-62" cy="10" r="34"/>
+      <circle cx="-18" cy="-14" r="46"/>
+      <circle cx="38" cy="-2" r="40"/>
+      <circle cx="80" cy="16" r="28"/>
+      <rect x="-62" y="12" width="142" height="32" rx="16"/>
+    </g>
+    <g transform="translate(838 92) scale(0.58)">
+      <circle cx="-62" cy="10" r="34"/>
+      <circle cx="-18" cy="-14" r="46"/>
+      <circle cx="38" cy="-2" r="40"/>
+      <circle cx="80" cy="16" r="28"/>
+      <rect x="-62" y="12" width="142" height="32" rx="16"/>
+    </g>
+  </g>
+
+  <!-- 远山与草地 -->
+  <path d="M0 676 Q 190 596 410 662 T 820 650 T 1210 636 L 1210 840 L 0 840 Z" fill="url(#hillBack)"/>
+  <path d="M0 730 Q 250 660 520 722 T 1010 706 T 1210 700 L 1210 840 L 0 840 Z" fill="url(#hillFront)"/>
+
+  <!-- 佩奇落影 -->
+  <ellipse cx="612" cy="816" rx="236" ry="18" fill="#2f7d3a" opacity="0.32"/>
+
+  <!-- 小猪佩奇 -->
+  <g>
+    <!-- 卷尾巴 -->
+    <path d="M 756 640 C 806 628 820 580 788 570 C 760 562 748 594 776 602 C 804 610 822 640 798 664"
+          fill="none" stroke="#f5a2be" stroke-width="15" stroke-linecap="round"/>
+    <!-- 腿 -->
+    <g stroke="#f5a2be" stroke-width="18" stroke-linecap="round">
+      <line x1="562" y1="726" x2="562" y2="792"/>
+      <line x1="672" y1="726" x2="672" y2="792"/>
+    </g>
+    <!-- 鞋子 -->
+    <ellipse cx="552" cy="804" rx="44" ry="18" fill="#2d2b33"/>
+    <ellipse cx="680" cy="804" rx="44" ry="18" fill="#2d2b33"/>
+    <!-- 手臂 -->
+    <g stroke="#f5a2be" stroke-width="19" stroke-linecap="round" fill="none">
+      <path d="M 520 552 C 478 548 438 524 408 534"/>
+      <path d="M 738 552 C 786 548 832 522 862 534"/>
+      <path d="M 408 534 L 388 518" stroke-width="9"/>
+      <path d="M 408 534 L 380 532" stroke-width="9"/>
+      <path d="M 408 534 L 390 551" stroke-width="9"/>
+      <path d="M 862 534 L 882 519" stroke-width="9"/>
+      <path d="M 862 534 L 890 534" stroke-width="9"/>
+      <path d="M 862 534 L 880 551" stroke-width="9"/>
+    </g>
+    <!-- 红裙子 -->
+    <path d="M 520 450 C 588 484 678 484 742 446 L 772 690 C 774 720 718 738 628 738 C 538 738 482 720 484 690 Z"
+          fill="url(#dress)"/>
+    <path d="M 520 450 C 588 484 678 484 742 446 L 752 512 C 680 538 580 538 512 512 Z"
+          fill="#ffffff" opacity="0.10"/>
+    <!-- 耳朵 -->
+    <ellipse cx="686" cy="164" rx="24" ry="52" transform="rotate(15 686 164)" fill="#f5a2be"/>
+    <ellipse cx="746" cy="172" rx="24" ry="52" transform="rotate(33 746 172)" fill="#f5a2be"/>
+    <!-- 头 -->
+    <path d="M 650 172
+             C 745 172 800 235 792 315
+             C 786 390 730 455 645 462
+             C 570 468 505 450 470 420
+             C 430 402 398 372 392 338
+             C 386 305 398 274 425 262
+             C 452 250 486 252 512 262
+             C 540 210 590 172 650 172 Z"
+          fill="#f7a8c4"/>
+    <!-- 鼻孔 -->
+    <ellipse cx="424" cy="308" rx="9" ry="15" fill="#d76a93" transform="rotate(-6 424 308)"/>
+    <ellipse cx="456" cy="311" rx="9" ry="15" fill="#d76a93" transform="rotate(-6 456 311)"/>
+    <!-- 腮红 -->
+    <circle cx="664" cy="382" r="42" fill="url(#cheek)"/>
+    <!-- 眼睛 -->
+    <circle cx="556" cy="292" r="30" fill="#ffffff"/>
+    <circle cx="636" cy="292" r="30" fill="#ffffff"/>
+    <circle cx="548" cy="298" r="10.5" fill="#20232b"/>
+    <circle cx="628" cy="298" r="10.5" fill="#20232b"/>
+    <circle cx="544" cy="294" r="3.6" fill="#ffffff"/>
+    <circle cx="624" cy="294" r="3.6" fill="#ffffff"/>
+    <!-- 嘴巴 -->
+    <path d="M 480 402 C 516 432 578 432 620 400" fill="none" stroke="#b84f78" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- 草地小花 -->
+  <g>
+    <g transform="translate(138 776)">
+      <path d="M0 18 L0 52" stroke="#3f8f45" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#ffffff">
+        <circle cx="0" cy="-12" r="10"/>
+        <circle cx="12" cy="0" r="10"/>
+        <circle cx="0" cy="12" r="10"/>
+        <circle cx="-12" cy="0" r="10"/>
+      </g>
+      <circle r="6.5" fill="#ffd34d"/>
+    </g>
+    <g transform="translate(234 812) scale(0.78)">
+      <path d="M0 18 L0 46" stroke="#3f8f45" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#ffe2ee">
+        <circle cx="0" cy="-12" r="10"/>
+        <circle cx="12" cy="0" r="10"/>
+        <circle cx="0" cy="12" r="10"/>
+        <circle cx="-12" cy="0" r="10"/>
+      </g>
+      <circle r="6.5" fill="#ffd34d"/>
+    </g>
+    <g transform="translate(1000 784) scale(0.92)">
+      <path d="M0 18 L0 50" stroke="#3f8f45" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#ffffff">
+        <circle cx="0" cy="-12" r="10"/>
+        <circle cx="12" cy="0" r="10"/>
+        <circle cx="0" cy="12" r="10"/>
+        <circle cx="-12" cy="0" r="10"/>
+      </g>
+      <circle r="6.5" fill="#ffd34d"/>
+    </g>
+    <g transform="translate(1104 808) scale(0.7)">
+      <path d="M0 18 L0 46" stroke="#3f8f45" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#ffe2ee">
+        <circle cx="0" cy="-12" r="10"/>
+        <circle cx="12" cy="0" r="10"/>
+        <circle cx="0" cy="12" r="10"/>
+        <circle cx="-12" cy="0" r="10"/>
+      </g>
+      <circle r="6.5" fill="#ffd34d"/>
+    </g>
+  </g>
+
+  <!-- 草叶点缀 -->
+  <g stroke="#3f8f45" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.8">
+    <path d="M 330 806 Q 322 786 330 770"/>
+    <path d="M 342 808 Q 350 790 344 774"/>
+    <path d="M 900 806 Q 892 788 900 772"/>
+    <path d="M 912 808 Q 920 792 914 778"/>
+  </g>
+</svg>

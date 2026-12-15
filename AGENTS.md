@@ -106,6 +106,26 @@ categories:
 
 页面入口为 `/goods/`，对应 `docs/src/goods/index.md`（`layout: goods` + `hidden: true`，勿改动这两个字段）。
 
+## 实验室（Lab）
+
+「实验室」页以卡片形式展示觉得好玩、随手折腾出来的独立小实验，点击后在新标签页打开独立运行的实验页面。
+
+维护方式：编辑 `docs/src/lab/labs.ts`，在 `labs` 数组中追加一条记录：
+
+```ts
+{
+  name: '实验名称',
+  desc: '一句话简介',
+  link: '/lab/<slug>/', // 站内静态实验指向 public/lab/<slug>/，也可填站外完整地址
+  cover: '/lab/<slug>/cover.jpg', // 封面图（public 目录）
+  tags: ['Three.js', '3D'] // 可选
+}
+```
+
+实验的静态构建产物（如 `c-home/dist`）整体拷贝到 `docs/src/public/lab/<slug>/`，构建后即通过 `/lab/<slug>/` 访问。
+
+页面入口为 `/lab/`，对应 `docs/src/lab/index.md`（`layout: lab` + `hidden: true`，勿改动这两个字段）。
+
 ## 应用（Apps）
 
 「应用」页以卡片形式集中展示我开发与维护的应用，并提供 App Store、支持、隐私政策等信息入口。

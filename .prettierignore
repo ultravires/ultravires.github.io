@@ -13,6 +13,9 @@ docs/src/snippets/
 # 独立交付的 HTML 产物，不参与格式化
 docs/src/public/nanjing-travel-guide.html
 
+# 实验室静态构建产物与独立页面，不参与格式化
+docs/src/public/lab/
+
 # 编辑器 / AI 工具的本地配置
 .continue/
 .cursor/

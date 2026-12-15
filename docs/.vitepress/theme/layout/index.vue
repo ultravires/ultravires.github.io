@@ -12,6 +12,7 @@ import ColumnLayout from './ColumnLayout.vue';
 import DocLayout from './DocLayout.vue';
 import GoodsLayout from './GoodsLayout.vue';
 import HomeLayout from './HomeLayout.vue';
+import LabLayout from './LabLayout.vue';
 import LinkLayout from './LinkLayout.vue';
 import MomentsLayout from './MomentsLayout.vue';
 import PageLayout from './PageLayout.vue';
@@ -44,6 +45,7 @@ useBannerPreload();
       <MomentsLayout v-else-if="frontmatter.layout === 'moments'" />
       <LinkLayout v-else-if="frontmatter.layout === 'link'" />
       <GoodsLayout v-else-if="frontmatter.layout === 'goods'" />
+      <LabLayout v-else-if="frontmatter.layout === 'lab'" />
       <AppsLayout v-else-if="frontmatter.layout === 'apps'" />
       <SnipinLayout v-else-if="frontmatter.layout === 'snipin'" />
       <StatsLayout v-else-if="frontmatter.layout === 'stats'" />

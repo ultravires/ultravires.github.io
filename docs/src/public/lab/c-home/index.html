@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2eee6" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta
+      name="description"
+      content="绿城·桂语朝阳 S141304130 户型，根据户型设计图与 720° 全景重建的三维户型模型查看器"
+    />
+    <title>绿城·桂语朝阳 · 三维户型模型</title>
+    <script type="module" crossorigin src="./assets/index-D6z8PIv2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cn1li2Q2.css">
+  </head>
+  <body>
+    <canvas
+      id="viewer"
+      aria-label="三维户型模型，WASD 移动相机，Q 上升、E 下降视角，V 切换第一/第三人称，第一人称下移动鼠标环顾，第三人称下鼠标左键旋转、右键平移、滚轮缩放"
+    ></canvas>
+
+    <header class="panel info-panel">
+      <p class="eyebrow">绿城·桂语朝阳 · 方案 S141304130</p>
+      <h1>三房两厅两卫</h1>
+      <p class="meta">大横厅 · 通长阳台 · 套内约 84m² · 剖切式展示</p>
+    </header>
+
+    <nav class="panel toolbar" aria-label="视角控制">
+      <button
+        id="btn-reset"
+        class="tool"
+        type="button"
+        data-tip="复位视角"
+        aria-label="复位视角"
+        title="复位视角"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.5 12a8.5 8.5 0 1 0 2.9-6.4" />
+          <path d="M3.5 4.5v5h5" />
+        </svg>
+      </button>
+      <button
+        id="btn-top"
+        class="tool"
+        type="button"
+        data-tip="俯视图"
+        aria-label="切换到俯视图"
+        title="俯视图"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="2.5" />
+          <path d="M4 12h7M13 4v7M11 12v8" />
+        </svg>
+      </button>
+      <button
+        id="btn-rotate"
+        class="tool"
+        type="button"
+        data-tip="自动旋转"
+        aria-label="自动旋转"
+        aria-pressed="false"
+        title="自动旋转"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.5 3.5v5.5H15" />
+          <path d="M20.2 14.8a8.5 8.5 0 1 1-.6-7.4l.9-1.4" />
+        </svg>
+      </button>
+    </nav>
+
+    <footer class="panel hint">WASD 移动 · Q/E 升降 · 左键旋转 · 右键平移 · 滚轮缩放 · V 第一人称（鼠标环顾）</footer>
+
+    <div id="loading" class="overlay" role="status" aria-live="polite">
+      <div class="loader-card">
+        <p class="loader-title">正在加载户型模型</p>
+        <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+        <p id="loading-status" class="loader-status">0%</p>
+      </div>
+    </div>
+
+  </body>
+</html>
