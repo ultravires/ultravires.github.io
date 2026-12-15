@@ -6,6 +6,26 @@ import { genFeed } from './genFeed.js';
 import { seoHead } from './config/seo.js';
 import type { CustomTheme } from './theme/types/custom-vitepress-theme.d.js';
 
+/**
+ * `public/lab/<slug>/` 下的静态实验通过目录地址（/lab/<slug>/）访问。
+ * 生产环境由静态服务器自动解析到 index.html，但 VitePress 开发服务器会把
+ * 未知路径兜底成站内 404 页面，因此开发环境将目录请求重写到 index.html。
+ */
+function labStaticIndexPlugin(): Plugin {
+  return {
+    name: 'lab-static-index',
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const [pathname, query] = (req.url ?? '').split('?');
+        if (/^\/lab\/[^/]+\/$/.test(pathname)) {
+          req.url = `${pathname}index.html${query ? `?${query}` : ''}`;
+        }
+        next();
+      });
+    }
+  };
+}
+
 // https://vitepress.vuejs.org/config/app-configs
 export default defineConfigWithTheme<CustomTheme>({
   lang: zh.lang,
@@ -87,7 +107,8 @@ export default defineConfigWithTheme<CustomTheme>({
         svgo: false,
         defaultImport: 'component'
       }) as Plugin,
-      tailwindcss() as Plugin[]
+      tailwindcss() as Plugin[],
+      labStaticIndexPlugin()
     ]
   }
 });
