@@ -27,7 +27,7 @@ export function isExternalLink(link: string): boolean {
 export const labs: LabItem[] = [
   {
     name: '三维户型模型',
-    desc: '根据户型设计图与 720° 全景重建的绿城·桂语朝阳方案 S141304130 三维户型查看器，支持第一人称漫游、俯视图与自动旋转。',
+    desc: '根据户型设计图与 720° 全景重建的我家的三维户型查看器，支持第一人称漫游、俯视图与自动旋转。',
     link: '/lab/c-home/',
     cover: '/lab/c-home/cover.jpg',
     tags: ['Three.js', '3D']
