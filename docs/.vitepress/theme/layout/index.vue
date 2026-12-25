@@ -18,6 +18,7 @@ import MomentsLayout from './MomentsLayout.vue';
 import PageLayout from './PageLayout.vue';
 import SnipinLayout from './SnipinLayout.vue';
 import StatsLayout from './StatsLayout.vue';
+import TransNativeLayout from './TransNativeLayout.vue';
 
 const { frontmatter, page } = useData();
 
@@ -48,6 +49,7 @@ useBannerPreload();
       <LabLayout v-else-if="frontmatter.layout === 'lab'" />
       <AppsLayout v-else-if="frontmatter.layout === 'apps'" />
       <SnipinLayout v-else-if="frontmatter.layout === 'snipin'" />
+      <TransNativeLayout v-else-if="frontmatter.layout === 'transnative'" />
       <StatsLayout v-else-if="frontmatter.layout === 'stats'" />
       <AboutLayout v-else-if="frontmatter.layout === 'about'" />
       <DocLayout v-else />

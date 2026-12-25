@@ -90,6 +90,18 @@ export const appSections: AppSection[] = [
     title: '我的应用',
     apps: [
       {
+        name: 'TransNative',
+        desc: '原生的 macOS 菜单栏翻译应用',
+        platform: 'macOS',
+        link: '/app/transnative/',
+        image: '/apps/transnative.png',
+        links: [
+          { text: '官网', link: '/app/transnative/' },
+          { text: '支持', link: '/app/transnative/support/' },
+          { text: '隐私政策', link: '/app/transnative/privacy/' }
+        ]
+      },
+      {
         name: 'Snipin',
         desc: '轻量极速的 macOS 截图与标注工具',
         platform: 'macOS',
